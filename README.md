@@ -16,14 +16,27 @@ pip install -r requirements.txt
 export ANTHROPIC_API_KEY="your-api-key"
 ```
 
+### macOS Accessibility Permissions
+
+On macOS, you must grant accessibility permissions:
+
+1. Open **System Settings**
+2. Go to **Privacy & Security** > **Accessibility**
+3. Click the lock icon and authenticate
+4. Find your **Terminal** app (or iTerm, etc.) in the list
+5. Toggle it **ON**
+6. If your terminal isn't listed, click **+** to add it
+
+The program will check for permissions and guide you if they're missing.
+
 ## Usage
 
 ### Record a session
 ```bash
 python recorder.py
 ```
-- Perform your UI interactions (clicks, scrolls, key presses)
-- Press ESC to stop recording
+- Perform your UI interactions (clicks, scrolls)
+- Press **Ctrl+C** in the terminal to stop recording
 - LLM automatically analyzes and summarizes the workflow
 - Saves to `recording_YYYYMMDD_HHMMSS/` directory
 
