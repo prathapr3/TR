@@ -1,11 +1,19 @@
-# Mouse & Keyboard Automation Recorder
+# Vision-Based UI Automation
 
-Record and replay mouse/keyboard interactions with user-in-the-loop support.
+Record and replay UI interactions using LLM vision to adapt to UI changes.
+
+## Features
+
+- **Vision-based recording**: Captures screenshots at each action
+- **LLM analysis**: Automatically summarizes the workflow
+- **Adaptive replay**: Uses vision to find UI elements even if layout changes
+- **User-in-the-loop**: Pause before each action for verification
 
 ## Setup
 
 ```bash
 pip install -r requirements.txt
+export ANTHROPIC_API_KEY="your-api-key"
 ```
 
 ## Usage
@@ -14,26 +22,38 @@ pip install -r requirements.txt
 ```bash
 python recorder.py
 ```
-- Perform your mouse clicks and keyboard actions
+- Perform your UI interactions (clicks, scrolls, key presses)
 - Press ESC to stop recording
-- Recording saved as `recording_YYYYMMDD_HHMMSS.json`
+- LLM automatically analyzes and summarizes the workflow
+- Saves to `recording_YYYYMMDD_HHMMSS/` directory
 
 ### Replay a session
 ```bash
-# Normal replay
-python player.py recording_20250117_123456.json
+# Normal replay - LLM finds elements automatically
+python player.py recording_20250117_123456/
 
-# User-in-the-loop mode (pause before each click)
-python player.py recording_20250117_123456.json --user-in-loop
-
-# Faster playback
-python player.py recording_20250117_123456.json --speed 2.0
+# User-in-the-loop mode - verify each action
+python player.py recording_20250117_123456/ --user-in-loop
 ```
+
+## How It Works
+
+**Recording:**
+1. Captures screenshot before each action
+2. Records action type and coordinates
+3. LLM analyzes all screenshots to understand the workflow
+
+**Replay:**
+1. For each action, LLM compares original screenshot with current screen
+2. Identifies the target UI element in the current screen
+3. Calculates new coordinates (adapts to layout changes)
+4. Executes the action at the identified location
 
 ## User-in-the-Loop Mode
 
-When enabled, playback pauses before each mouse click:
-- Press SPACE to execute the next click
-- Press ESC to stop playback
+Pauses before each action:
+- Shows what element will be clicked and why
+- Press SPACE to execute
+- Press ESC to abort
 
-This allows you to verify the state before critical actions or handle unexpected conditions.
+Perfect for handling loops, errors, or verifying critical actions.
